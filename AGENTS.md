@@ -4,7 +4,7 @@ Guidance for working in this repository.
 
 ## What this is
 
-A Home Assistant custom integration (HACS) for Pima Force alarm panels. It is
+A Home Assistant custom integration (Marketplace) for Pima Force alarm panels. It is
 **read-only**: it runs a SIA DC-09 TCP server (via `pysiaalarm`), receives
 ADM-CID events the panel sends to its "monitoring station", and exposes one
 `binary_sensor` per configured zone. It never sends anything to the panel
@@ -183,7 +183,7 @@ version. When the minimum is raised to 2026.11 or later, switch that job to
 
 Publishing a GitHub release runs `.github/workflows/release.yml`. It writes the
 tag into `manifest.json` `version`, zips `custom_components/pima_force`, and
-attaches `pima_force.zip`, which HACS installs (`zip_release: true`). Do not
+attaches `pima_force.zip`, which the Marketplace installs (`zip_release: true`). Do not
 bump `manifest.json` `version` by hand. When raising the minimum HA version,
 update `hacs.json` **and** the `minimum` entry's
 `pytest-homeassistant-custom-component` version in
