@@ -20,11 +20,7 @@ Install the integration from the **Marketplace** (**Settings** > **Marketplace**
 
 [![Open your Home Assistant instance and open a repository in the Marketplace.](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=amitfin&repository=pima_force&category=integration)
 
-The integration should also be added to the configuration. This can be done using this My button:
-
-[![Open your Home Assistant instance and start setting up a new integration.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=pima_force)
-
-There are 2 fields:
+The setup flow has 2 fields:
 1. `Port`: the port to listen for incoming events. The default is `10001`, which is also the default port in the alarm. It should be kept as is unless there is a specific reason not to.
 2. `Zone names`: An ordered list of zone names as defined in the alarm system. The integration does not have access to the alarm’s configured zone names, so they must be entered manually and in the correct order. If a specific zone in the alarm is not used, there should be a corresponding empty item on the list to preserve zone number alignment. For example, if the alarm has 3 zones: 1=door, 2=[not used], 3=window, the list should be `door, [empty], window`.
 
