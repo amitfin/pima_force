@@ -3,6 +3,7 @@
 from typing import TYPE_CHECKING
 
 from homeassistant.const import CONF_PORT
+from homeassistant.helpers.device_registry import DeviceInfo
 
 from custom_components.pima_force import PimaForceRuntimeData
 from custom_components.pima_force.const import (
@@ -28,10 +29,12 @@ async def test_entity_device_info(hass: HomeAssistant) -> None:
     )
 
     entity = PimaForceEntity(config_entry)
-    device_info = entity.device_info
 
-    assert device_info is not None
-    assert device_info.get("translation_key") == "default"
-    assert device_info.get("manufacturer") == "Pima"
-    assert device_info.get("model") == "Force"
-    assert device_info.get("identifiers") == {(DOMAIN, config_entry.entry_id)}
+    # Compare whole objects: DeviceInfo is a TypedDict in older Home Assistant
+    # versions and a dataclass (whose mapping access is deprecated) in newer ones.
+    assert entity.device_info == DeviceInfo(
+        translation_key="default",
+        manufacturer="Pima",
+        model="Force",
+        identifiers={(DOMAIN, config_entry.entry_id)},
+    )
