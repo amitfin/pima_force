@@ -49,10 +49,17 @@ jobs:
           # Home Assistant 2026.11, so the minimum uses the discontinued
           # pytest-homeassistant-custom-component; "latest" installs
           # pytest-homeassistant (see scripts/setup).
+          # pytest-homeassistant-custom-component doesn't pin habluetooth, and its
+          # bluetooth fixture patches habluetooth.util.recover_adapter, which
+          # habluetooth 10 removed. habluetooth is the version in that Home
+          # Assistant release's homeassistant/components/bluetooth/manifest.json.
+          # Update both together.
           - homeassistant: minimum
             pytest-homeassistant-custom-component: "0.13.371"
+            habluetooth: "7.1.2"
           - homeassistant: latest
             pytest-homeassistant-custom-component: ""
+            habluetooth: ""
     steps:
       - name: Checkout the repository
         uses: actions/checkout@v7
@@ -63,7 +70,9 @@ jobs:
           python-version: "3.14"
 
       - name: Install requirements
-        run: scripts/setup ${{ matrix.pytest-homeassistant-custom-component }}
+        run: >-
+          scripts/setup "${{ matrix.pytest-homeassistant-custom-component }}"
+          "${{ matrix.habluetooth }}"
 
       - name: Check the minimum Home Assistant version
         if: matrix.homeassistant == 'minimum'

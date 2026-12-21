@@ -8,12 +8,15 @@ python3 -m pip install --upgrade pip --root-user-action ignore
 python3 -m pip install uv --root-user-action ignore
 # Without an argument: Home Assistant core's pytest-homeassistant, versioned like
 # Home Assistant. Its [bluetooth] extra pins habluetooth to Home Assistant's version.
-# With an argument (the minimum-version CI job): that version of the discontinued
+# With arguments (the minimum-version CI job): that version of the discontinued
 # pytest-homeassistant-custom-component, since pytest-homeassistant exists only from
-# Home Assistant 2026.11.
+# Home Assistant 2026.11, and the habluetooth version of that Home Assistant
+# release, which pytest-homeassistant-custom-component doesn't pin.
 # Each installs everything in one resolve, so Home Assistant's pins are kept.
 if [ -n "$1" ]; then
-  uv pip install --system "pytest-homeassistant-custom-component==$1" -r requirements.txt
+  uv pip install --system "pytest-homeassistant-custom-component==$1" \
+    "habluetooth==${2:?habluetooth version is required with a pytest-homeassistant-custom-component version}" \
+    -r requirements.txt
 else
   uv pip install --system --prerelease-package pytest-homeassistant=allow \
     "pytest-homeassistant[bluetooth]" -r requirements.txt
