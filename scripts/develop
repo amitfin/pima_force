@@ -2,9 +2,11 @@
 
 set -e
 
-uv pip install --system home-assistant-frontend
-
 cd "$(dirname "$0")/.."
+
+source .venv/bin/activate
+
+uv pip install home-assistant-frontend
 
 # Create config dir if not present
 if [[ ! -d "${PWD}/config" ]]; then

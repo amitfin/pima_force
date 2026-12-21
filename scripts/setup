@@ -4,8 +4,17 @@ set -e
 
 cd "$(dirname "$0")/.."
 
-python3 -m pip install --upgrade pip --root-user-action ignore
-python3 -m pip install uv --root-user-action ignore
+# Empty rather than delete: in the devcontainer this is a volume mount.
+shopt -s dotglob
+rm -rf .venv/*
+
+# Checked after emptying .venv, which may hold a uv that is now gone.
+if ! command -v uv > /dev/null; then
+    python3 -m pip install uv --root-user-action ignore
+fi
+
+uv venv --allow-existing --quiet .venv
+
 # Without an argument: Home Assistant core's pytest-homeassistant, versioned like
 # Home Assistant. Its [bluetooth] extra pins habluetooth to Home Assistant's version.
 # With arguments (the minimum-version CI job): that version of the discontinued
@@ -14,12 +23,14 @@ python3 -m pip install uv --root-user-action ignore
 # release, which pytest-homeassistant-custom-component doesn't pin.
 # Each installs everything in one resolve, so Home Assistant's pins are kept.
 if [ -n "$1" ]; then
-  uv pip install --system "pytest-homeassistant-custom-component==$1" \
+  uv pip install --python .venv/bin/python "pytest-homeassistant-custom-component==$1" \
     "habluetooth==${2:?habluetooth version is required with a pytest-homeassistant-custom-component version}" \
     -r requirements.txt
 else
-  uv pip install --system --prerelease-package pytest-homeassistant=allow \
+  uv pip install --python .venv/bin/python --prerelease-package pytest-homeassistant=allow \
     "pytest-homeassistant[bluetooth]" -r requirements.txt
 fi
 
-prek install
+# Write the hook as a file in .git/hooks (a volume in the devcontainer), not as
+# an entry in .git/config, which newer git supports but the container shares.
+.venv/bin/prek install --git-dir "$(git rev-parse --git-common-dir)" --hook-command "${PWD}/.venv/bin/prek"

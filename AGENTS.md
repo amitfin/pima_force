@@ -104,12 +104,15 @@ Zone state lives in `coordinator.zones`.
 ## Commands
 
 ```bash
-scripts/setup [ver]    # install deps (uv), pytest-homeassistant (latest) or pytest-homeassistant-custom-component==ver, prek hooks
+scripts/setup [ver]    # rebuild .venv (uv, symlinked to its cache): deps, pytest-homeassistant (latest) or pytest-homeassistant-custom-component==ver, prek hooks
 scripts/lint           # ruff format + ruff check --fix + mypy --strict
 scripts/lint --no-fix  # CI mode
 pytest                 # runs with --cov-fail-under=100 (pytest.ini)
 scripts/develop        # run a dev HA instance on :8123 using ./config
 ```
+
+`scripts/lint`, `scripts/develop` and the hooks use `.venv` on their own. Activate it
+(`source .venv/bin/activate`) before running `pytest` or other tools.
 
 Run `scripts/lint` and `pytest` after every change. Both also run as prek
 pre-commit hooks and in CI (`.github/workflows/lint.yml`, `validate.yml`, which

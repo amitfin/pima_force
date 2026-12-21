@@ -77,7 +77,7 @@ jobs:
       - name: Check the minimum Home Assistant version
         if: matrix.homeassistant == 'minimum'
         run: |
-          python - <<'EOF'
+          .venv/bin/python - <<'EOF'
           import json
           from importlib.metadata import version
 
@@ -88,4 +88,4 @@ jobs:
           EOF
 
       - name: Run
-        run: pytest
+        run: .venv/bin/pytest
