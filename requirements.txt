@@ -2,3 +2,4 @@ pysiaalarm>=3.2.2
 ruff
 mypy
 prek
+pytest-cov
